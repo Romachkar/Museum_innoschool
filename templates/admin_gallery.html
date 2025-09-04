@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Управление галереей</h2>
+<a href="{{ url_for('admin_dashboard') }}">← Назад</a>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="photo" required>
+    <button type="submit">Добавить</button>
+</form>
+
+<div class="gallery-grid">
+    {% for item in gallery %}
+    <div class="gallery-item">
+        <img src="{{ url_for('static', filename='uploads/' + item.photo) }}">
+        <form method="POST" action="{{ url_for('delete_photo', id=item.id) }}" 
+              onsubmit="return confirm('Удалить фото?')">
+            <button type="submit">🗑️ Удалить</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

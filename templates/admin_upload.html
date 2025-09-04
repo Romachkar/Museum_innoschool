@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Загрузка фото и видео</h2>
+<form action="{{ url_for('admin_upload') }}" method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ form.photo.label }} {{ form.photo() }}
+    {{ form.video.label }} {{ form.video() }}
+    {{ form.submit() }}
+</form>
+{% endblock %}

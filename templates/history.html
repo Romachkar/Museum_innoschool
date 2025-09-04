@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="history-header mb-5">
+        <h1 class="display-5 text-center">История Школы</h1>
+    </div>
+
+    <div class="timeline">
+        {% for event in history %}
+        <div class="timeline-item">
+            <div class="event-card">
+                <div class="event-header">
+                    <h2 class="event-title">{{ event.title }}</h2>
+                    {% if event.year %}
+                    <div class="event-year">{{ event.year }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="event-content">
+                    <div class="event-description" style="white-space: pre-line;">
+                        {{ event.description }}
+                    </div>
+
+                    {% if event.photo or event.video %}
+                    <div class="event-media">
+                        {% if event.photo %}
+                        <div class="media-item">
+                            <img src="{{ url_for('static', filename='uploads/' + event.photo) }}" 
+                                 alt="{{ event.title }}"
+                                 onclick="openModal('{{ url_for('static', filename='uploads/' + event.photo) }}', 'image')">
+                        </div>
+                        {% endif %}
+                        
+                        {% if event.video %}
+                        <div class="media-item">
+                            <video controls
+                                   onclick="openModal('{{ url_for('static', filename='uploads/' + event.video) }}', 'video')">
+                                <source src="{{ url_for('static', filename='uploads/' + event.video) }}" 
+                                        type="video/mp4">
+                            </video>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-message">
+            <i class="bi bi-clock-history"></i>
+            <p>История обновляется...</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Модальное окно -->
+<div id="myModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="modal-content">
+        <img id="modalImage" src="" alt="" style="width:100%; display:none;">
+        <video id="modalVideo" controls style="width:100%; display:none;">
+            <source src="" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<style>
+    .timeline {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .event-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-bottom: 2rem;
+        padding: 2rem;
+    }
+
+    .event-header {
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .event-title {
+        color: var(--text-primary);
+        font-size: 1.4rem;
+        margin: 0;
+    }
+
+    .event-year {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .event-description {
+        color: var(--text-primary);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .event-media {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .media-item {
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--media-bg);
+    }
+
+    .media-item img,
+    .media-item video {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        cursor: pointer;
+    }
+
+    .empty-message {
+        padding: 3rem;
+        text-align: center;
+        color: var(--text-secondary);
+        border: 2px dashed var(--border-color);
+        border-radius: 12px;
+    }
+
+    /* Стили для модального окна */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 80%;
+        max-height: 80%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #fff;
+        font-size: 40px;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .close:hover,
+    .close:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --card-bg: #1a1a1a;
+            --text-primary: #f0f0f0;
+            --text-secondary: #aaaaaa;
+            --accent-color: #5ba4d6;
+            --media-bg: #0f0f0f;
+            --border-color: #333333;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --card-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --accent-color: #2c5f7d;
+            --media-bg: #f8f9fa;
+            --border-color: #dddddd;
+        }
+    }
+</style>
+
+<script>
+    function openModal(src, type) {
+        const modal = document.getElementById('myModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalVideo = document.getElementById('modalVideo');
+
+        if (type === 'image') {
+            modalImage.src = src;
+            modalImage.style.display = 'block';
+            modalVideo.style.display = 'none';
+        } else if (type === 'video') {
+            modalVideo.src = src;
+            modalVideo.style.display = 'block';
+            modalImage.style.display = 'none';
+        }
+
+        modal.style.display = 'block';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('myModal');
+        const modalVideo = document.getElementById('modalVideo');
+
+        modal.style.display = 'none';
+        modalVideo.pause(); // Останавливаем видео при закрытии модального окна
+    }
+
+    // Закрытие модального окна при клике вне его
+    window.onclick = function(event) {
+        const modal = document.getElementById('myModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+{% endblock %}

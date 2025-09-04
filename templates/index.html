@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Музей школы{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-5 display-4 font-weight-bold animate__animated animate__fadeInDown">Галерея</h2>
+<div class="row">
+    {% for item in gallery %}
+    <div class="col-md-4">
+        <div class="card mb-4 animate__animated animate__fadeInUp">
+            <a href="{{ url_for('static', filename='uploads/' + item.photo) }}" data-fancybox="gallery">
+                <img src="{{ url_for('static', filename='uploads/' + item.photo) }}" class="card-img-top" alt="Фото">
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

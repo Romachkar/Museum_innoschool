@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Достижения{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="achievements-header mb-5">
+        <h1 class="display-5 text-center">Наши Достижения</h1>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        {% if achievements %}
+            {% for achievement in achievements %}
+            <div class="col-md-10 col-lg-8">
+                <div class="achievement-card shadow-sm">
+                    <div class="achievement-media">
+                        {% if achievement.photo %}
+                        <div class="photo-container">
+                            <img src="{{ url_for('static', filename='uploads/' + achievement.photo) }}" 
+                                 alt="{{ achievement.text }}"
+                                 class="achievement-image"
+                                 loading="lazy">
+                            <div class="image-overlay"></div>
+                        </div>
+                        {% else %}
+                        <div class="no-photo-placeholder">
+                            <i class="bi bi-image"></i>
+                            <span>Фото отсутствует</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="achievement-content p-4">
+                        <div class="achievement-text" style="white-space: pre-line;">
+                            {{ achievement.text }}
+                        </div>
+                        {% if achievement.year %}
+                        <div class="achievement-year text-muted mt-3">
+                            <span>{{ achievement.year }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center">
+                <div class="empty-message p-5">
+                    <i class="bi bi-trophy display-4 text-muted"></i>
+                    <p class="mt-3 text-muted">Наши новые достижения скоро появятся</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .achievement-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        opacity: 0; /* Начальная прозрачность для анимации */
+        transform: translateY(20px); /* Начальное смещение для анимации */
+        animation: fadeInUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .achievement-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .achievement-media {
+        width: 100%;
+        background: var(--media-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .photo-container {
+        width: 100%;
+        position: relative;
+    }
+
+    .achievement-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px 12px 0 0;
+        transition: transform 0.3s ease, filter 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--border-color);
+    }
+
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .achievement-card:hover .image-overlay {
+        opacity: 1;
+    }
+
+    .achievement-card:hover .achievement-image {
+        transform: scale(1.03);
+        filter: brightness(0.9);
+    }
+
+    .no-photo-placeholder {
+        text-align: center;
+        color: var(--text-secondary);
+        padding: 2rem;
+    }
+
+    .no-photo-placeholder i {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .achievement-content {
+        background: var(--content-bg);
+    }
+
+    .achievement-text {
+        color: var(--text-primary);
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+
+    .achievement-year {
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .empty-message {
+        border: 2px dashed var(--border-color);
+        border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .achievement-media {
+            height: auto;
+        }
+
+        .achievement-text {
+            font-size: 1rem;
+        }
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --card-bg: #1a1a1a;
+            --content-bg: #2d2d2d;
+            --media-bg: #0f0f0f;
+            --text-primary: #f0f0f0;
+            --text-secondary: #aaaaaa;
+            --border-color: #444444;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --card-bg: #ffffff;
+            --content-bg: #f8f9fa;
+            --media-bg: #e9ecef;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #dddddd;
+        }
+    }
+</style>
+{% endblock %}

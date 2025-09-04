@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Выдающиеся ученики{% endblock %}
+
+{% block content %}
+<div class="alumni-content">
+    <h2 class="text-center mb-5 display-4 font-weight-bold animate__animated animate__fadeInDown">Выдающиеся ученики</h2>
+    <form method="GET" action="{{ url_for('alumni') }}" class="mb-4">
+        <div class="input-group">
+            <input type="text" class="form-control" name="search" placeholder="Поиск по имени или описанию" value="{{ search_query }}">
+            <div class="input-group-append">
+                <button class="btn btn-primary" type="submit">Поиск</button>
+            </div>
+        </div>
+    </form>
+    <div class="alumni-list">
+        {% for alumnus in alumni %}
+            <div class="alumnus-item">
+                <div class="card mb-4 animate__animated animate__fadeInUp">
+                    <img src="{{ url_for('static', filename='uploads/' + alumnus['photo']) }}" alt="{{ alumnus['name'] }}" class="card-img-top alumnus-image">
+                    <div class="card-body">
+                        <h3 class="card-title alumnus-name">{{ alumnus['name'] }}</h3>
+                        <!-- Добавлен стиль для переносов строк -->
+                        <p class="card-text alumnus-description" style="white-space: pre-line;">{{ alumnus['description'] }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .alumnus-image {
+        width: 630px;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .alumnus-name {
+        font-size: 2 rem;
+        font-weight: bold;
+        margin-top: 1rem;
+    }
+
+    .alumnus-description {
+        font-size: 1.5rem;
+        line-height: 1.6;
+        /* Добавлено свойство для сохранения переносов */
+        white-space: pre-line;
+    }
+</style>
+{% endblock %}
